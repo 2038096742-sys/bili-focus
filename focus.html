@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>专注 · BiliFocus</title>
+  <link rel="stylesheet" href="focus.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M13.5 11.6 21 16l-7.5 4.4z" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">BILIFOCUS</span>
+      <span class="brand-tag">专注模式</span>
+    </div>
+
+    <h1>只打开你要看的那一个。</h1>
+    <p class="lede">搜索直达结果，收藏夹直达已存的合集。首页推荐、动态流、热门榜都不会再加载。</p>
+
+    <form class="search" id="searchForm" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="m16.2 16.2 4.3 4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" autofocus
+             placeholder="搜索视频、UP 主，或粘贴 BV 号" aria-label="搜索 B 站">
+      <button type="submit">搜索</button>
+    </form>
+
+    <a class="fav-card" id="favCard" href="https://space.bilibili.com/" hidden>
+      <span class="fav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 4.5h12a1.5 1.5 0 0 1 1.5 1.5v14l-6.75-4.2L6 20V6a1.5 1.5 0 0 1 1.5-1.5z"
+                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="fav-text">
+        <strong>我的收藏夹</strong>
+        <small>已收藏的视频与合集都在这里</small>
+      </span>
+      <svg class="fav-arrow" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <section class="setup" id="setup" hidden>
+      <p class="setup-title">还差一步：告诉我要打开哪个收藏夹</p>
+      <p class="setup-note">在 B 站登录后打开「我的收藏夹」，复制地址栏的链接，粘贴到这里（只需一次）。</p>
+      <div class="setup-row">
+        <input id="favInput" type="text" spellcheck="false"
+               placeholder="https://space.bilibili.com/123456/favlist?fid=789">
+        <button id="saveFav" type="button">保存</button>
+      </div>
+      <p class="setup-msg" id="setupMsg" role="status"></p>
+    </section>
+
+    <footer class="foot">
+      <span class="foot-status"><span class="dot" aria-hidden="true"></span>已关闭：首页推荐 · 动态 · 热门 · 播放页推荐</span>
+      <a class="foot-link" href="settings.html">设置</a>
+    </footer>
+  </main>
+  <script src="fav-url.js"></script>
+  <script src="focus.js"></script>
+</body>
+</html>

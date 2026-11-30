@@ -1,0 +1,131 @@
+[
+  {
+    "id": 1,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/focus.html" }
+    },
+    "condition": {
+      "regexFilter": "^https?://(www\\.)?bilibili\\.com/(index\\.html)?(\\?.*)?$",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/focus.html" }
+    },
+    "condition": {
+      "regexFilter": "^https?://t\\.bilibili\\.com/(\\?.*)?$",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/focus.html" }
+    },
+    "condition": {
+      "urlFilter": "||www.bilibili.com/v/popular",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/focus.html" }
+    },
+    "condition": {
+      "urlFilter": "||www.bilibili.com/v/channel",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||api.bilibili.com/x/web-interface/wbi/index/top/feed/rcmd",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||api.bilibili.com/x/web-interface/index/top/rcmd",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||api.bilibili.com/x/web-interface/archive/related",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 13,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||api.bilibili.com/x/web-interface/popular",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||api.bilibili.com/x/web-interface/ranking",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||api.bilibili.com/x/web-interface/dynamic/region",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||api.bilibili.com/x/web-interface/index/ogv/rcmd",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||api.bilibili.com/x/polymer/web-dynamic/v1/feed/all",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||api.bilibili.com/pgc/operation/api/slideshow",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  }
+]

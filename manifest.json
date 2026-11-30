@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "BiliFocus · B站专注模式",
+  "version": "1.0.0",
+  "description": "拦截 B 站首页推荐，把首页 / 动态 / 热门重定向到只有搜索与收藏夹的专注页。",
+  "minimum_chrome_version": "111",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA07wGGmLdqopap30jJGTt3Pcu1fAjEdm6Ks6YoQQnhrEgoisxdwJ1vaGx01XN44UMnjJka9JtciV/bJgXPDfep0tD6c3VM0G9MzMVjw/iAIv1v+N0162/X5t+wHGzWmJ7XuxnX+oVw5xcJRvledQ0jXYAh3hs9jXTJ8371igHOlQg79YegubwjRujar67M8ypUeluobBDKG8g3eOGCZ56yJT+mmRfpHHpjfEXoiYosFrfHsqWRp/KaOKGL+/gQXFuy1SBxdq8PTlavCIp3qi9GvL9IU3M3jhv9aCI1woYtiIHFAk6J1Nz0dxP+lVeck3vrNCQLGdqSlLYvpUJouAp7wIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "cookies"
+  ],
+  "host_permissions": [
+    "*://*.bilibili.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开 BiliFocus 专注页",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "bili_focus_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.bilibili.com/*"
+      ],
+      "css": [
+        "content/hide.css"
+      ],
+      "js": [
+        "content/autoplay.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "focus.html",
+        "focus.css",
+        "focus.js",
+        "settings.html",
+        "settings.js",
+        "assets/*"
+      ],
+      "matches": [
+        "*://*.bilibili.com/*"
+      ]
+    }
+  ]
+}

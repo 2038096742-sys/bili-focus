@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>设置 · BiliFocus</title>
+  <link rel="stylesheet" href="focus.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M13.5 11.6 21 16l-7.5 4.4z" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">BILIFOCUS</span>
+      <span class="brand-tag">设置</span>
+    </div>
+
+    <h1 style="font-size: 28px; margin-top: 22px;">收藏夹入口</h1>
+    <p class="lede">专注页上的「我的收藏夹」会打开这里的地址。留空则按登录账号自动识别。</p>
+
+    <section class="setup" style="margin-top: 26px; border-style: solid;">
+      <p class="setup-title">收藏夹地址</p>
+      <p class="setup-note">在 B 站打开「我的收藏夹」，复制浏览器地址栏里的链接粘贴进来。支持整个收藏夹总览，也支持单个收藏夹（带 <code>?fid=</code> 参数）。</p>
+      <div class="setup-row">
+        <input id="favInput" type="text" spellcheck="false"
+               placeholder="https://space.bilibili.com/123456/favlist?fid=789">
+        <button id="saveBtn" type="button">保存</button>
+      </div>
+      <p class="setup-msg" id="msg" role="status"></p>
+    </section>
+
+    <section class="setup" style="margin-top: 14px; border-style: solid;">
+      <p class="setup-title">当前账号</p>
+      <p class="setup-note" id="uidLine">读取中…</p>
+      <div class="setup-row">
+        <button id="clearBtn" type="button" style="background: transparent; color: var(--muted); border: 1px solid var(--line);">清除设置，改为自动识别</button>
+      </div>
+    </section>
+
+    <section class="setup" style="margin-top: 14px; border-style: solid;">
+      <p class="setup-title">这个扩展做了什么</p>
+      <p class="setup-note" style="margin-bottom: 0;">
+        · 打开 bilibili.com 首页 → 直接跳到本专注页<br>
+        · 动态页首页、热门 / 排行榜、频道页 → 直接跳到本专注页<br>
+        · 拦截首页推荐、视频相关推荐、热门榜等数据接口<br>
+        · 播放页隐藏右侧相关推荐、播放结束推荐浮层，并关闭自动连播<br>
+        · 搜索、播放页、收藏夹、稍后再看、历史全部保持原样
+      </p>
+    </section>
+
+    <footer class="foot">
+      <a class="foot-link" href="focus.html">← 回到专注页</a>
+      <span>禁用本扩展即完全恢复 B 站原样</span>
+    </footer>
+  </main>
+  <script src="fav-url.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* ---------------------------------------------------------------
+   BiliFocus 页面清理
+   只删「推荐位」，不碰播放器、弹幕、评论、收藏按钮
+   --------------------------------------------------------------- */
+
+/* 播放页：右侧「相关推荐」整栏 */
+.rcmd-tab,
+.recommend-list-v1,
+.video-page-special-card-small,
+.video-page-game-card-small {
+  display: none !important;
+}
+
+/* 播放结束后的推荐浮层（选择了「再看一个」的入口） */
+.bpx-player-ending-wrap,
+.bpx-player-ending-panel,
+.bpx-player-ending-backdrop,
+.bpx-player-ending-related {
+  display: none !important;
+}
+
+/* 首页推荐流（首页已被重定向；万一重定向未生效也不给推荐看） */
+.bili-feed4-layout,
+.recommended-swipe,
+.bili-video-card.is-rcmd,
+#reco_list {
+  display: none !important;
+}
+
+/* 旧版播放页的相关推荐列表 */
+#reco_list,
+.video-page-card-small {
+  display: none !important;
+}

@@ -1,0 +1,12 @@
+# Edge 加载扩展时自动生成的缓存与规则集
+_metadata/
+
+# 私钥、打包产物
+*.pem
+*.crx
+*.zip
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
